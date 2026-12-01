@@ -31,3 +31,9 @@ VALUES
 (3, 3, '2026-11-24', 'Ativa'),
 (1, 4, '2026-11-24', 'Ativa'),
 (4, 5, '2026-11-24', 'Ativa');
+INSERT INTO usuario (nome, email, senha_hash)
+VALUES (
+    'Usuário Demo',
+    'demo@fundacaobradesco.com',
+    'COLE_AQUI_O_HASH_GERADO'
+);

@@ -1,0 +1,108 @@
+openapi: 3.0.3
+
+info:
+  title: API Fundação Bradesco
+  description: API para gerenciamento de categorias, alunos, cursos e inscrições.
+  version: 1.0.0
+
+servers:
+  - url: http://localhost:3000
+    description: Servidor local
+
+tags:
+  - name: Autenticação
+  - name: Categorias
+  - name: Alunos
+  - name: Cursos
+  - name: Inscrições
+
+paths:
+  /api/health:
+    get:
+      summary: Verificar o funcionamento da API
+      security: []
+      responses:
+        "200":
+          description: API e banco de dados funcionando
+
+  /api/auth/login:
+    post:
+      tags:
+        - Autenticação
+      summary: Realizar login
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - email
+                - senha
+              properties:
+                email:
+                  type: string
+                  example: admin@fundacaobradesco.com
+                senha:
+                  type: string
+                  example: Fundacao@2026
+      responses:
+        "200":
+          description: Login realizado com sucesso. Retorna um token JWT.
+        "401":
+          description: E-mail ou senha inválidos
+
+  /api/categorias:
+    get:
+      tags:
+        - Categorias
+      summary: Listar categorias
+      responses:
+        "200":
+          description: Lista de categorias
+        "401":
+          description: Não autorizado
+
+  /api/alunos:
+    get:
+      tags:
+        - Alunos
+      summary: Listar alunos
+      responses:
+        "200":
+          description: Lista de alunos
+        "401":
+          description: Não autorizado
+
+  /api/cursos:
+    get:
+      tags:
+        - Cursos
+      summary: Listar cursos
+      responses:
+        "200":
+          description: Lista de cursos
+        "401":
+          description: Não autorizado
+
+  /api/inscricoes:
+    get:
+      tags:
+        - Inscrições
+      summary: Listar inscrições
+      responses:
+        "200":
+          description: Lista de inscrições
+        "401":
+          description: Não autorizado
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+security:
+  - bearerAuth: []

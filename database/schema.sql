@@ -47,3 +47,10 @@ CREATE TABLE inscricao (
         REFERENCES curso (id_curso)
         ON DELETE CASCADE
 );
+CREATE TABLE usuario (
+    id_usuario INT AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(100) NOT NULL,
+    email VARCHAR(100) NOT NULL UNIQUE,
+    senha_hash CHAR(60) NOT NULL,
+    criado_em TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
