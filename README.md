@@ -38,7 +38,7 @@ O projeto tem como objetivo desenvolver uma aplicação para apoiar atividades d
 6. Configure os dados de conexão com o MySQL e a chave secreta JWT.
 7. Abra um terminal e inicie a API:
 
-   `vpr api`
+   `vp run api`
 
 8. Abra outro terminal e inicie o frontend:
 
