@@ -50,6 +50,8 @@ paths:
       responses:
         "200":
           description: Login realizado com sucesso. Retorna um token JWT.
+        "400":
+          description: Dados obrigatórios não informados
         "401":
           description: E-mail ou senha inválidos
 
@@ -63,6 +65,29 @@ paths:
           description: Lista de categorias
         "401":
           description: Não autorizado
+    post:
+      tags:
+        - Categorias
+      summary: Cadastrar categoria
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - nome
+              properties:
+                nome:
+                  type: string
+                  example: Informática
+      responses:
+        "201":
+          description: Categoria cadastrada
+        "400":
+          description: Nome não informado
+        "401":
+          description: Não autorizado
 
   /api/alunos:
     get:
@@ -74,15 +99,83 @@ paths:
           description: Lista de alunos
         "401":
           description: Não autorizado
+    post:
+      tags:
+        - Alunos
+      summary: Cadastrar aluno
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - nome
+                - email
+              properties:
+                nome:
+                  type: string
+                  example: João Silva
+                email:
+                  type: string
+                  example: joao@example.com
+                telefone:
+                  type: string
+                  example: "27999990000"
+      responses:
+        "201":
+          description: Aluno cadastrado
+        "400":
+          description: Nome ou e-mail não informado
+        "401":
+          description: Não autorizado
 
   /api/cursos:
     get:
       tags:
         - Cursos
-      summary: Listar cursos
+      summary: Listar cursos com suas categorias
       responses:
         "200":
           description: Lista de cursos
+        "401":
+          description: Não autorizado
+    post:
+      tags:
+        - Cursos
+      summary: Cadastrar curso
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - id_categoria
+                - nome
+                - carga_horaria
+                - modalidade
+              properties:
+                id_categoria:
+                  type: integer
+                  example: 1
+                nome:
+                  type: string
+                  example: Informática Básica
+                descricao:
+                  type: string
+                  example: Curso introdutório de informática
+                carga_horaria:
+                  type: integer
+                  example: 40
+                modalidade:
+                  type: string
+                  example: Online
+      responses:
+        "201":
+          description: Curso cadastrado
+        "400":
+          description: Campos obrigatórios não informados
         "401":
           description: Não autorizado
 
@@ -90,10 +183,37 @@ paths:
     get:
       tags:
         - Inscrições
-      summary: Listar inscrições
+      summary: Listar inscrições com dados dos alunos e cursos
       responses:
         "200":
           description: Lista de inscrições
+        "401":
+          description: Não autorizado
+    post:
+      tags:
+        - Inscrições
+      summary: Cadastrar inscrição
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - id_aluno
+                - id_curso
+              properties:
+                id_aluno:
+                  type: integer
+                  example: 1
+                id_curso:
+                  type: integer
+                  example: 1
+      responses:
+        "201":
+          description: Inscrição cadastrada
+        "400":
+          description: Aluno ou curso não informado
         "401":
           description: Não autorizado
 

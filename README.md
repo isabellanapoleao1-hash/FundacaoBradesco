@@ -21,7 +21,7 @@ O projeto tem como objetivo desenvolver uma aplicação para apoiar atividades d
 
 - Node.js
 - Git
-- Vite+ (comando vp)
+- Vite+ (comando `vp`)
 - MySQL Server
 - MySQL Workbench (opcional)
 
@@ -33,9 +33,9 @@ O projeto tem como objetivo desenvolver uma aplicação para apoiar atividades d
 
    `vp install`
 
-4. Crie o arquivo `.env` utilizando o `.env.example` como modelo.
-5. Configure os dados de conexão com o MySQL e a chave secreta JWT.
-6. Certifique-se de que o banco de dados `fundacao_bradesco_cursos` e suas tabelas estejam criados.
+4. Crie o banco de dados executando os arquivos `database/schema.sql` e `database/seed.sql` no MySQL Workbench, nesta ordem.
+5. Crie o arquivo `.env` utilizando o `.env.example` como modelo.
+6. Configure os dados de conexão com o MySQL e a chave secreta JWT.
 7. Abra um terminal e inicie a API:
 
    `vpr api`
@@ -78,12 +78,15 @@ As rotas de categorias, alunos, cursos e inscrições exigem autenticação por 
 
 O sistema possui uma funcionalidade de logout que remove o token armazenado no navegador.
 
+## Conta de demonstração
+
+- E-mail: `admin@fundacaobradesco.com`
+- Senha: `Fundacao@2026`
+
 ## API
 
-O projeto possui as seguintes rotas:
-
 - `GET /api/health` — verifica o funcionamento da API e a conexão com o banco.
-- `/api/auth` — autenticação de usuários.
+- `POST /api/auth/login` — realiza a autenticação.
 - `/api/categorias` — gerenciamento de categorias.
 - `/api/alunos` — gerenciamento de alunos.
 - `/api/cursos` — gerenciamento de cursos.
