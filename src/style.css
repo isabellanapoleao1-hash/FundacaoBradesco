@@ -411,3 +411,136 @@ body {
     font-size: 26px;
   }
 }
+
+/* ===== Painel principal Fundação Bradesco ===== */
+
+.painel-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #f1f5f9;
+}
+
+.painel-header {
+  background: #174a83;
+  color: #ffffff;
+  padding: 25px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.painel-header h1 {
+  color: #ffffff;
+  font-size: 26px;
+  margin: 0;
+  letter-spacing: 0;
+  font-weight: 700;
+}
+
+.painel-header p {
+  font-size: 14px;
+  margin-top: 5px;
+  color: #dbeafe;
+}
+
+#botao-sair {
+  background: #ffffff;
+  color: #174a83;
+  border: none;
+  border-radius: 7px;
+  padding: 11px 22px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#botao-sair:hover {
+  background: #dbeafe;
+}
+
+.painel-conteudo {
+  width: 88%;
+  max-width: 1100px;
+  margin: 45px auto;
+  flex: 1;
+  text-align: left;
+}
+
+.painel-conteudo h2 {
+  color: #174a83;
+  font-size: 27px;
+  margin-bottom: 8px;
+}
+
+.painel-conteudo > p {
+  color: #64748b;
+  font-size: 15px;
+}
+
+.painel-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  margin-top: 30px;
+}
+
+.painel-card {
+  background: #ffffff;
+  padding: 28px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+
+.painel-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.08);
+}
+
+.painel-card span {
+  font-size: 32px;
+}
+
+.painel-card h3 {
+  color: #174a83;
+  font-size: 19px;
+  margin: 15px 0 8px;
+}
+
+.painel-card p {
+  color: #64748b;
+  font-size: 14px;
+}
+
+.painel-footer {
+  text-align: center;
+  padding: 22px;
+  color: #64748b;
+  font-size: 13px;
+  border-top: 1px solid #e2e8f0;
+  background: #ffffff;
+}
+
+@media (max-width: 600px) {
+  .painel-header {
+    padding: 20px;
+  }
+
+  .painel-header h1 {
+    font-size: 20px;
+  }
+
+  .painel-conteudo {
+    width: 90%;
+    margin: 30px auto;
+  }
+
+  .painel-cards {
+    grid-template-columns: 1fr;
+  }
+}

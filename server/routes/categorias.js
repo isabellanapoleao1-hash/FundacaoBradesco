@@ -10,7 +10,8 @@ router.get("/", async (req, res) => {
 
     res.json(categorias);
   } catch (error) {
-    res.status(500).json({ erro: "Erro ao buscar categorias." });
+    console.error("ERRO AO CADASTRAR CATEGORIA:", error);
+    res.status(500).json({ erro: "Erro ao cadastrar categoria." });
   }
 });
 
@@ -33,5 +34,23 @@ router.post("/", async (req, res) => {
     res.status(500).json({ erro: "Erro ao cadastrar categoria." });
   }
 });
+// Excluir categoria
+router.delete("/:id", async (req, res) => {
+  try {
+    const { id } = req.params;
 
+    const [resultado] = await db.query("DELETE FROM categoria WHERE id_categoria = ?", [id]);
+
+    if (resultado.affectedRows === 0) {
+      return res.status(404).json({ erro: "Categoria não encontrada." });
+    }
+
+    res.json({ mensagem: "Categoria excluída com sucesso!" });
+  } catch (error) {
+    console.error("ERRO AO EXCLUIR CATEGORIA:", error);
+    res.status(500).json({
+      erro: "Não foi possível excluir a categoria.",
+    });
+  }
+});
 export default router;

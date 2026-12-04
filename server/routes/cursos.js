@@ -46,5 +46,28 @@ router.post("/", async (req, res) => {
     res.status(500).json({ erro: "Erro ao cadastrar curso." });
   }
 });
+// Excluir curso
+router.delete("/:id", async (req, res) => {
+  try {
+    const { id } = req.params;
 
+    const [resultado] = await db.query("DELETE FROM curso WHERE id_curso = ?", [id]);
+
+    if (resultado.affectedRows === 0) {
+      return res.status(404).json({
+        erro: "Curso não encontrado.",
+      });
+    }
+
+    res.json({
+      mensagem: "Curso excluído com sucesso!",
+    });
+  } catch (error) {
+    console.error("Erro ao excluir curso:", error);
+
+    res.status(500).json({
+      erro: "Erro ao excluir curso. Verifique se existem inscrições vinculadas.",
+    });
+  }
+});
 export default router;

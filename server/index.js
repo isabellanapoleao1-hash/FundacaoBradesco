@@ -7,6 +7,7 @@ import autenticar from "./autenticar.js";
 
 import categoriasRoutes from "./routes/categorias.js";
 import alunosRoutes from "./routes/alunos.js";
+console.log("ARQUIVO DE ROTAS DE ALUNOS CARREGADO");
 import cursosRoutes from "./routes/cursos.js";
 import inscricoesRoutes from "./routes/inscricoes.js";
 
@@ -41,6 +42,31 @@ app.use("/api", autenticar);
 
 app.use("/api/categorias", categoriasRoutes);
 app.use("/api/alunos", alunosRoutes);
+
+// Teste direto da exclusão de alunos
+app.delete("/api/alunos/:id", async (req, res) => {
+  try {
+    const { id } = req.params;
+
+    const [resultado] = await db.query("DELETE FROM aluno WHERE id_aluno = ?", [id]);
+
+    if (resultado.affectedRows === 0) {
+      return res.status(404).json({
+        erro: "Aluno não encontrado.",
+      });
+    }
+
+    res.json({
+      mensagem: "Aluno excluído com sucesso!",
+    });
+  } catch (error) {
+    console.error("Erro ao excluir aluno:", error);
+
+    res.status(500).json({
+      erro: "Erro ao excluir aluno. Verifique se ele possui inscrições vinculadas.",
+    });
+  }
+});
 app.use("/api/cursos", cursosRoutes);
 app.use("/api/inscricoes", inscricoesRoutes);
 const PORT = process.env.PORT || 3000;
